@@ -81,7 +81,7 @@ Sections that are asked for often:
 
 ## The account, not the product
 
-Workspaces, roles and signing in are the same for every Code Artworks product: `https://codeartworks.com/docs/blitframe/workspaces.md` and `https://codeartworks.com/docs/blitframe/account.md`; connecting agents is `https://codeartworks.com/docs/blitframe/mcp.md`. Plans and prices are at `https://codeartworks.com/pricing`; billing, the team and API keys are managed in the console at `https://app.codeartworks.com/blitframe/`.
+Learn about workspaces, roles and signing in to Blitframe: `https://codeartworks.com/docs/blitframe/workspaces.md` and `https://codeartworks.com/docs/blitframe/account.md`; connecting agents is `https://codeartworks.com/docs/blitframe/mcp.md`. Plans and prices are at `https://codeartworks.com/pricing`; billing, the team and API keys are managed in the console at `https://app.codeartworks.com/blitframe/`.
 
 ## If the docs do not answer it
 

@@ -1,6 +1,6 @@
 # Blitframe skills
 
-Agent Skills and plugin manifests for [Blitframe](https://codeartworks.com) by Code Artworks: the hosted render API that turns compositions (the `data.json` that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads.
+Agent Skills and plugin manifests for [Blitframe](https://codeartworks.com): the hosted render API that turns compositions (the `data.json` that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads.
 
 With these installed, a coding agent such as Claude Code, Codex or Cursor knows how Blitframe works and can create projects, write and edit compositions, make many videos from one template and render videos for you.
 
@@ -35,7 +35,7 @@ claude plugin marketplace add CodeArtworks/blitframe-skills
 claude plugin install blitframe@codeartworks
 ```
 
-Start Claude Code, run `/mcp`, choose `blitframe` and sign in with your Code Artworks account. No API key is needed.
+Start Claude Code, run `/mcp`, choose `blitframe` and sign in with your Blitframe account. No API key is needed.
 
 To use an API key instead, skip the plugin, install the skills as above, and add the server with a header:
 

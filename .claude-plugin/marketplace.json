@@ -1,8 +1,8 @@
 {
   "name": "codeartworks",
-  "description": "Plugins for Code Artworks products.",
+  "description": "Skills and MCP tools for Blitframe.",
   "owner": {
-    "name": "Code Artworks",
+    "name": "Blitframe",
     "url": "https://codeartworks.com"
   },
   "plugins": [
