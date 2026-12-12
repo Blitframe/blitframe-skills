@@ -1,6 +1,6 @@
 ---
 name: blitframe
-description: Entry point for making, editing, rendering and delivering video with Blitframe, the hosted render API that turns compositions (the data.json that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads through a REST API and an MCP server. Covers the project, variation, version and render model, how to edit a project, how to retry safely with idempotency keys, the safety rules, errors and which Blitframe skill to use next. Use when a task involves a video, animation, promo or ad in a project that uses Blitframe, or mentions Blitframe, Blitframe, blitframe.codeartworks.com, a blitframe_ API key or a Blitframe MCP tool, and before using the other blitframe skills.
+description: Entry point for making, editing, rendering and delivering video with Blitframe, the hosted render API that turns compositions (the data.json that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads through a REST API and an MCP server. Covers the project, variation, version and render model, how to edit a project, how to retry safely with idempotency keys, the safety rules, errors and which Blitframe skill to use next. Use when a task involves a video, animation, promo or ad in a project that uses Blitframe, or mentions Blitframe, Blitframe, api.blitframe.com, a blitframe_ API key or a Blitframe MCP tool, and before using the other blitframe skills.
 license: MIT
 ---
 
@@ -25,15 +25,15 @@ Both reach the same projects, versions and renders, with the same rules, limits 
 
 | | Address | Credentials |
 |---|---|---|
-| MCP server | `https://blitframe.codeartworks.com/mcp` | Sign in with a Blitframe account, or an `Authorization: Bearer blitframe_...` header |
-| REST API | `https://blitframe.codeartworks.com/v1` | `Authorization: Bearer blitframe_...` on every request |
+| MCP server | `https://api.blitframe.com/mcp` | Sign in with a Blitframe account, or an `Authorization: Bearer blitframe_...` header |
+| REST API | `https://api.blitframe.com/v1` | `Authorization: Bearer blitframe_...` on every request |
 
 - The Blitframe skills write MCP tools as `blitframe:<tool>` and give the REST call beside each one.
 - Use the MCP tools when the server is connected. Use REST when it is not, and when you write code the user's own app will run.
-- The user creates API keys, in **Console → API keys** at `https://app.codeartworks.com/blitframe/`. Read the key from the `BLITFRAME_API_KEY` environment variable. Never print it, put it in source control or put it in a file you share.
+- The user creates API keys, in **Console → API keys** at `https://app.blitframe.com/blitframe/`. Read the key from the `BLITFRAME_API_KEY` environment variable. Never print it, put it in source control or put it in a file you share.
 
 ```bash
-export BLITFRAME=https://blitframe.codeartworks.com/v1
+export BLITFRAME=https://api.blitframe.com/v1
 export BLITFRAME_API_KEY=blitframe_...
 ```
 
@@ -127,4 +127,4 @@ REST answers an HTTP status with `{ "error": { "code": "...", "message": "..." }
 
 When a tool is missing, confusing or broken, send `blitframe:send_feedback` (`POST /feedback`) with a `category`, then carry on. Nobody answers it; for help with a render or version, use `blitframe:report_problem`.
 
-Every code is in `https://codeartworks.com/docs/blitframe/errors.md`. Webhooks and API keys have no skill of their own: `https://codeartworks.com/docs/blitframe/webhooks.md` and `https://codeartworks.com/docs/blitframe/authentication.md`.
+Every code is in `https://blitframe.com/docs/blitframe/errors.md`. Webhooks and API keys have no skill of their own: `https://blitframe.com/docs/blitframe/webhooks.md` and `https://blitframe.com/docs/blitframe/authentication.md`.

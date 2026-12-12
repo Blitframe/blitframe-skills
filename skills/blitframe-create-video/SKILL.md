@@ -132,4 +132,4 @@ Repeat a `GET /renders/{renderId}` until `status` is `succeeded`, `failed` or `c
 | `422 version_not_renderable` | The version has problems, its files total more than 8 GB, a video was asked of an odd width or height, or what the render writes alone needs more than 40 GB (choose a lower `quality` or make it shorter). The message says which |
 | The render `failed` | `error.code` says why (the `blitframe-render` skill). Fix the version and render again. After `interrupted`, just render again; when its message names a missing file, add that file again with an edit first |
 
-The full walkthrough in curl, Python, Node.js, PHP, Ruby, Go, C# and Java: `https://codeartworks.com/docs/blitframe/quickstart.md`.
+The full walkthrough in curl, Python, Node.js, PHP, Ruby, Go, C# and Java: `https://blitframe.com/docs/blitframe/quickstart.md`.

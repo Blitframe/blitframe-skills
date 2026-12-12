@@ -37,7 +37,7 @@ A render turns one version of a project into an MP4, an HLS stream or still fram
 | `name` | The MP4's download file name, up to 200 characters |
 | `replacements` | New text, fonts, images or video by layer for this render alone; the head does not move (the `blitframe-variations` skill) |
 | `size` | `{ "width": 3840, "height": 2160 }`: scale the output; the composition is drawn at its own size and fitted, with black bars if the shape differs. Even for `mp4` and `hls`. Every plan, within its size limit |
-| `encoding` | `mp4` and `hls`, plan with advanced encoding: `rateControl` (`quality`, `vbr`, `cbr`, `cqp`), `bitrateKbps`, `maxBitrateKbps`, `qp`, `frameRate`, `gopFrames`, `idrFrames`, `preset`, `profile`, `level`, `colorTag`, `hlsSegmentSeconds`. `frameRate` does not resample: another rate plays faster or slower. The [renders page](https://codeartworks.com/docs/blitframe/renders#encoding-settings) lists the values |
+| `encoding` | `mp4` and `hls`, plan with advanced encoding: `rateControl` (`quality`, `vbr`, `cbr`, `cqp`), `bitrateKbps`, `maxBitrateKbps`, `qp`, `frameRate`, `gopFrames`, `idrFrames`, `preset`, `profile`, `level`, `colorTag`, `hlsSegmentSeconds`. `frameRate` does not resample: another rate plays faster or slower. The [renders page](https://blitframe.com/docs/blitframe/renders#encoding-settings) lists the values |
 
 The answer's `sourceVersionId` is the version the request started from (the head, or the `versionId` sent), and `versionId` is the exact version rendered. They are the same unless the render has `replacements`: then Blitframe makes the render its own version, and `versionId` is `null` until it is ready, within seconds.
 
@@ -139,4 +139,4 @@ A render link is a public page that plays a project's video, without an account:
 - The whole ad must be under 5 MB (`too_large`). The error gives the ad's size and the `quality` or `encoding.bitrateKbps` that would fit, or says to shorten the video: render again with it.
 - `render_not_ready` means the render is not finished (wait for it), or it failed or was cancelled (render the version again); `backup_unavailable` means retry.
 
-More: `https://codeartworks.com/docs/blitframe/renders.md` and `https://codeartworks.com/docs/blitframe/render-links.md`.
+More: `https://blitframe.com/docs/blitframe/renders.md` and `https://blitframe.com/docs/blitframe/render-links.md`.

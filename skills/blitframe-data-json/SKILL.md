@@ -15,27 +15,27 @@ MCP tools are written `blitframe:<tool>`. Read the `blitframe` skill first for h
 Do not write `data.json` from memory of other animation formats. Read the rules for the part you touch:
 
 - **Over MCP:** `blitframe:read_data_json_reference` without arguments returns the editing rules and the section index. Then call it with `section` set to an id below, or `"all"`.
-- **Without MCP:** fetch `https://codeartworks.com/docs/blitframe/data-json-format/<section>.md`, or the whole reference at `https://codeartworks.com/docs/blitframe/data-json-format.md` (long).
+- **Without MCP:** fetch `https://blitframe.com/docs/blitframe/data-json-format/<section>.md`, or the whole reference at `https://blitframe.com/docs/blitframe/data-json-format.md` (long).
 
 | Section | Read it for |
 |---|---|
-| [`supported-features`](https://codeartworks.com/docs/blitframe/data-json-format/supported-features.md) | What renders, and the main limits of each area |
-| [`choose-a-representation`](https://codeartworks.com/docs/blitframe/data-json-format/choose-a-representation.md) | Which layer type fits a visual requirement |
-| [`editing-a-composition-through-blitframe`](https://codeartworks.com/docs/blitframe/data-json-format/editing-a-composition-through-blitframe.md) | The editing procedure |
-| [`document-and-time`](https://codeartworks.com/docs/blitframe/data-json-format/document-and-time.md) | `w`, `h`, `fr`, `ip`, `op`, and the per-render limits |
-| [`layers-ordering-and-relationships`](https://codeartworks.com/docs/blitframe/data-json-format/layers-ordering-and-relationships.md) | Layer types, `ind`, `parent`, `refId` |
-| [`transforms-and-coordinates`](https://codeartworks.com/docs/blitframe/data-json-format/transforms-and-coordinates.md) | `ks`: anchor, position, scale, rotation, opacity, 3D |
-| [`static-values-and-keyframes`](https://codeartworks.com/docs/blitframe/data-json-format/static-values-and-keyframes.md) | Property envelopes, keyframes, easing |
-| [`shapes-and-paints`](https://codeartworks.com/docs/blitframe/data-json-format/shapes-and-paints.md) | Paths, rectangles, fills, strokes, gradients, trims |
-| [`text-and-fonts`](https://codeartworks.com/docs/blitframe/data-json-format/text-and-fonts.md) | Text documents, fonts, animators, text on a path |
-| [`media-and-precompositions`](https://codeartworks.com/docs/blitframe/data-json-format/media-and-precompositions.md) | Image and video assets, precompositions, time remap |
-| [`native-models`](https://codeartworks.com/docs/blitframe/data-json-format/native-models.md) | GLB 3D models |
-| [`masks-and-track-mattes`](https://codeartworks.com/docs/blitframe/data-json-format/masks-and-track-mattes.md) | Masks, alpha and luma mattes |
-| [`blend-modes-and-effects`](https://codeartworks.com/docs/blitframe/data-json-format/blend-modes-and-effects.md) | The exact effects and parameters that render |
-| [`layer-styles`](https://codeartworks.com/docs/blitframe/data-json-format/layer-styles.md) | Color overlay, stroke, outer glow, drop shadow |
-| [`expressions`](https://codeartworks.com/docs/blitframe/data-json-format/expressions.md) | Transform expressions and text expression selectors |
-| [`complete-starter-and-edit-recipes`](https://codeartworks.com/docs/blitframe/data-json-format/complete-starter-and-edit-recipes.md) | A self-contained starter, and recipes for common edits |
-| [`check-the-result-and-recover`](https://codeartworks.com/docs/blitframe/data-json-format/check-the-result-and-recover.md) | Symptoms and what to inspect |
+| [`supported-features`](https://blitframe.com/docs/blitframe/data-json-format/supported-features.md) | What renders, and the main limits of each area |
+| [`choose-a-representation`](https://blitframe.com/docs/blitframe/data-json-format/choose-a-representation.md) | Which layer type fits a visual requirement |
+| [`editing-a-composition-through-blitframe`](https://blitframe.com/docs/blitframe/data-json-format/editing-a-composition-through-blitframe.md) | The editing procedure |
+| [`document-and-time`](https://blitframe.com/docs/blitframe/data-json-format/document-and-time.md) | `w`, `h`, `fr`, `ip`, `op`, and the per-render limits |
+| [`layers-ordering-and-relationships`](https://blitframe.com/docs/blitframe/data-json-format/layers-ordering-and-relationships.md) | Layer types, `ind`, `parent`, `refId` |
+| [`transforms-and-coordinates`](https://blitframe.com/docs/blitframe/data-json-format/transforms-and-coordinates.md) | `ks`: anchor, position, scale, rotation, opacity, 3D |
+| [`static-values-and-keyframes`](https://blitframe.com/docs/blitframe/data-json-format/static-values-and-keyframes.md) | Property envelopes, keyframes, easing |
+| [`shapes-and-paints`](https://blitframe.com/docs/blitframe/data-json-format/shapes-and-paints.md) | Paths, rectangles, fills, strokes, gradients, trims |
+| [`text-and-fonts`](https://blitframe.com/docs/blitframe/data-json-format/text-and-fonts.md) | Text documents, fonts, animators, text on a path |
+| [`media-and-precompositions`](https://blitframe.com/docs/blitframe/data-json-format/media-and-precompositions.md) | Image and video assets, precompositions, time remap |
+| [`native-models`](https://blitframe.com/docs/blitframe/data-json-format/native-models.md) | GLB 3D models |
+| [`masks-and-track-mattes`](https://blitframe.com/docs/blitframe/data-json-format/masks-and-track-mattes.md) | Masks, alpha and luma mattes |
+| [`blend-modes-and-effects`](https://blitframe.com/docs/blitframe/data-json-format/blend-modes-and-effects.md) | The exact effects and parameters that render |
+| [`layer-styles`](https://blitframe.com/docs/blitframe/data-json-format/layer-styles.md) | Color overlay, stroke, outer glow, drop shadow |
+| [`expressions`](https://blitframe.com/docs/blitframe/data-json-format/expressions.md) | Transform expressions and text expression selectors |
+| [`complete-starter-and-edit-recipes`](https://blitframe.com/docs/blitframe/data-json-format/complete-starter-and-edit-recipes.md) | A self-contained starter, and recipes for common edits |
+| [`check-the-result-and-recover`](https://blitframe.com/docs/blitframe/data-json-format/check-the-result-and-recover.md) | Symptoms and what to inspect |
 
 ## The rules that matter most
 
@@ -134,4 +134,4 @@ Read the answer:
 
 `blitframe:get_version` (`GET /versions/{versionId}`) returns both lists again, with the composition's size, frame rate and duration. Something Blitframe cannot check, such as a crash inside an expression, can still fail a render after it starts; it is refunded like any failed render.
 
-More: `https://codeartworks.com/docs/blitframe/data-json.md` (basics and what is checked), `https://codeartworks.com/docs/blitframe/fonts.md`, `https://codeartworks.com/docs/blitframe/after-effects.md` (exporting from After Effects), `https://codeartworks.com/docs/blitframe/after-effects-support.md` (which of its features render) and `https://codeartworks.com/docs/blitframe/limits.md`.
+More: `https://blitframe.com/docs/blitframe/data-json.md` (basics and what is checked), `https://blitframe.com/docs/blitframe/fonts.md`, `https://blitframe.com/docs/blitframe/after-effects.md` (exporting from After Effects), `https://blitframe.com/docs/blitframe/after-effects-support.md` (which of its features render) and `https://blitframe.com/docs/blitframe/limits.md`.
