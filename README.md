@@ -1,10 +1,10 @@
 # Blitframe skills
 
-Agent Skills and plugin manifests for [Blitframe](https://codeartworks.com): the hosted render API that turns compositions (the `data.json` that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads.
+Agent Skills and plugin manifests for [Blitframe](https://blitframe.com): the hosted render API that turns compositions (the `data.json` that After Effects exports with Blitframe for After Effects or Bodymovin) into MP4, HLS, image frames and HTML5 ads.
 
 With these installed, a coding agent such as Claude Code, Codex or Cursor knows how Blitframe works and can create projects, write and edit compositions, make many videos from one template and render videos for you.
 
-- Docs: <https://codeartworks.com/docs/blitframe/ai-agents>
+- Docs: <https://blitframe.com/docs/ai-agents>
 - MCP server: `https://blitframe.codeartworks.com/mcp`
 - REST API: `https://blitframe.codeartworks.com/v1`
 
@@ -18,13 +18,13 @@ In your project folder:
 npx skills add CodeArtworks/blitframe-skills
 ```
 
-The installer asks which skills to add and for which agents. Add `--skill blitframe-render` for one skill, `-g` for every project on your machine. The same skills are published at `https://codeartworks.com`:
+The installer asks which skills to add and for which agents. Add `--skill blitframe-render` for one skill, `-g` for every project on your machine. The same skills are published at `https://blitframe.com`:
 
 ```bash
-npx skills add https://codeartworks.com
+npx skills add https://blitframe.com
 ```
 
-Then connect the MCP server so the agent has tools as well as knowledge: <https://codeartworks.com/docs/blitframe/mcp> has the setup for each agent. Without it, the skills use the REST API with curl and the key in `BLITFRAME_API_KEY`.
+Then connect the MCP server so the agent has tools as well as knowledge: <https://blitframe.com/docs/mcp> has the setup for each agent. Without it, the skills use the REST API with curl and the key in `BLITFRAME_API_KEY`.
 
 ### Claude Code: the plugin
 
@@ -46,7 +46,7 @@ claude mcp add --transport http blitframe https://blitframe.codeartworks.com/mcp
 
 ### Codex, Cursor and GitHub Copilot
 
-This repository carries the manifests these agents read: the portable [Agent Plugins](https://agent-plugins.org) files (`plugin.json` and `mcp.json`), `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`. Until the plugin is listed in their directories, install the skills with `npx skills add CodeArtworks/blitframe-skills` and connect the MCP server as <https://codeartworks.com/docs/blitframe/mcp> describes.
+This repository carries the manifests these agents read: the portable [Agent Plugins](https://agent-plugins.org) files (`plugin.json` and `mcp.json`), `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`. Until the plugin is listed in their directories, install the skills with `npx skills add CodeArtworks/blitframe-skills` and connect the MCP server as <https://blitframe.com/docs/mcp> describes.
 
 ## First prompt
 
@@ -82,7 +82,7 @@ The skills are Markdown only. They contain no scripts and run no code on your ma
 
 ## Support
 
-Docs for people and agents: <https://codeartworks.com/docs/blitframe/> (every page is also Markdown at `/docs/blitframe/<page>.md`, listed in <https://codeartworks.com/docs/blitframe/llms.txt>). Questions and problems: <https://codeartworks.com/#contact>.
+Docs for people and agents: <https://blitframe.com/docs> (every page is also Markdown at `/docs/<page>.md`, listed in <https://blitframe.com/docs/llms.txt>). Questions and problems: <https://blitframe.com/#contact>.
 
 ## License
 

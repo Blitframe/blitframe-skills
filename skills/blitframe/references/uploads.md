@@ -34,4 +34,4 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
 - A large ZIP still importing after about 50 seconds answers with an import instead of a version: follow it with `blitframe:get_zip_import` (`GET /projects/{projectId}/package/{importId}` with `Prefer: wait=50`) until `status` is `succeeded` or `failed`.
 - A file already in any version of the workspace needs no upload: an edit's file `{ "path": "...", "fromVersionId": "...", "fromPath": "..." }`. `blitframe:list_project_files` (`GET /projects/{projectId}/files`) finds one.
 
-Every detail: `https://codeartworks.com/docs/blitframe/uploads.md`.
+Every detail: `https://blitframe.com/docs/uploads.md`.

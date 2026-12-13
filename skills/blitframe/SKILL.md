@@ -127,4 +127,4 @@ REST answers an HTTP status with `{ "error": { "code": "...", "message": "..." }
 
 When a tool is missing, confusing or broken, send `blitframe:send_feedback` (`POST /feedback`) with a `category`, then carry on. Nobody answers it; for help with a render or version, use `blitframe:report_problem`.
 
-Every code is in `https://codeartworks.com/docs/blitframe/errors.md`. Webhooks and API keys have no skill of their own: `https://codeartworks.com/docs/blitframe/webhooks.md` and `https://codeartworks.com/docs/blitframe/authentication.md`.
+Every code is in `https://blitframe.com/docs/errors.md`. Webhooks and API keys have no skill of their own: `https://blitframe.com/docs/webhooks.md` and `https://blitframe.com/docs/authentication.md`.

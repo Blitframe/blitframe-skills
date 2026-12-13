@@ -45,7 +45,7 @@ Every project has the variation `main`. Edits, history, ZIP imports, renders, ba
 
 - **Names** are 1 to 100 characters: ASCII letters (a to z), digits, `-`, `_` and `.`, starting with a letter or digit, kept in lower case (`Spanish` is `spanish`). A name the project has already fails with `variation_exists`; a 10,001st variation, `main` included, with `variation_limit`. An empty project has no head to start from: edit it first.
 - **Read the head first.** `blitframe:list_variations` (`GET /projects/{projectId}/variations`) gives each variation's `headVersionId` and whether it is `renderable`, a page at a time (`limit` up to 1000, then `after` with the previous page's `next`); to read one variation, pass its name as `q`; send it as `expectedHeadVersionId` when the edit depends on what you read. `head_moved` is about that variation's head only: edits to `main` never move it.
-- **Try a change before it counts:** an edit with `"moveHead": false` makes a draft version and moves no head. Check its `renderable`, render it by its `id`, and send the same edit without `moveHead` when it is right ([drafts](https://codeartworks.com/docs/blitframe/projects#drafts-that-move-no-head)).
+- **Try a change before it counts:** an edit with `"moveHead": false` makes a draft version and moves no head. Check its `renderable`, render it by its `id`, and send the same edit without `moveHead` when it is right ([drafts](https://blitframe.com/docs/projects#drafts-that-move-no-head)).
 - **History:** `blitframe:list_versions` with `variation` (`GET /projects/{projectId}/versions?variation=spanish`). It includes the versions the variation started from.
 - A `variation` the project lacks fails with `not_found`. `variation` with `versionId` (in a render, a batch or a render link) fails with `invalid_request`: a pinned version is already exact.
 - **Changes to `main` do not reach the variation.** To start the variation again from `main`'s newest version, edit it with `restoreFromVersionId` set to `main`'s `headVersionId` and the variation's own `replacements` in the same edit.
@@ -213,7 +213,7 @@ Replaced copy can overflow the design. Fitting rules live in `text_fitting.json`
 - Read the rules back with `blitframe:read_file` and `path: "text_fitting.json"` (`GET /versions/{versionId}/files/text_fitting.json`, following the redirect); remove them with an edit's `"delete": ["text_fitting.json"]`.
 - Render a frame of the longest copy to check the fit, especially for a `layer` region, text with animators or joining scripts such as Arabic.
 
-Every field and edge case: `https://codeartworks.com/docs/blitframe/text-fitting.md`.
+Every field and edge case: `https://blitframe.com/docs/text-fitting.md`.
 
 ## Music
 
@@ -229,4 +229,4 @@ An edit's `soundtrack: { "path": "audio/music.mp3", "offsetSeconds": 0 }` sets t
 | Variations per batch | 1,000, and 10 batches waiting or running per workspace |
 | Image replacement | 128 MB per image |
 
-More: `https://codeartworks.com/docs/blitframe/variations.md`, `https://codeartworks.com/docs/blitframe/layers.md` and `https://codeartworks.com/docs/blitframe/renders.md`.
+More: `https://blitframe.com/docs/variations.md`, `https://blitframe.com/docs/layers.md` and `https://blitframe.com/docs/renders.md`.
