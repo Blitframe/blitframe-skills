@@ -8,6 +8,7 @@
     "url": "https://blitframe.com"
   },
   "homepage": "https://blitframe.com/docs/ai-agents",
+  "privacyPolicyUrl": "https://app.blitframe.com/privacy",
   "repository": "https://github.com/Blitframe/blitframe-skills",
   "license": "MIT",
   "keywords": ["blitframe", "video", "render", "after-effects", "motion-graphics", "mcp"]

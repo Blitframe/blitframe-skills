@@ -1,6 +1,6 @@
 {
   "name": "blitframe",
-  "version": "1.1.20",
+  "version": "1.1.21",
   "logo": "assets/blitframe.png",
   "description": "Render compositions to video with Blitframe: Agent Skills for the workflow, data.json, templates and renders, and the Blitframe MCP server.",
   "author": {

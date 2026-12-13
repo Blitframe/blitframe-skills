@@ -5,8 +5,9 @@ Agent Skills and plugin manifests for [Blitframe](https://blitframe.com): the ho
 With these installed, a coding agent such as Claude Code, Codex or Cursor knows how Blitframe works and can create projects, write and edit compositions, make many videos from one template and render videos for you.
 
 - Docs: <https://blitframe.com/docs/ai-agents>
-- MCP server: `https://blitframe.codeartworks.com/mcp`
-- REST API: `https://blitframe.codeartworks.com/v1`
+- [Privacy](https://app.blitframe.com/privacy)
+- MCP server: `https://api.blitframe.com/mcp`
+- REST API: `https://api.blitframe.com/v1`
 
 ## Install
 
@@ -40,7 +41,7 @@ Start Claude Code, run `/mcp`, choose `blitframe` and sign in with your Blitfram
 To use an API key instead, skip the plugin, install the skills as above, and add the server with a header:
 
 ```bash
-claude mcp add --transport http blitframe https://blitframe.codeartworks.com/mcp \
+claude mcp add --transport http blitframe https://api.blitframe.com/mcp \
   --header "Authorization: Bearer $BLITFRAME_API_KEY"
 ```
 
@@ -50,7 +51,7 @@ This repository carries the manifests these agents read: the portable [Agent Plu
 
 ## First prompt
 
-With an API key in `BLITFRAME_API_KEY` (create one in the [console](https://app.codeartworks.com/blitframe/)):
+With an API key in `BLITFRAME_API_KEY` (create one in the [console](https://app.blitframe.com/blitframe/api-keys)):
 
 ```text
 Make a 5-second 1280x720 video with Blitframe: the word "Hello" in white on a dark blue
