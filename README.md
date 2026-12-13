@@ -29,11 +29,11 @@ Then connect the MCP server so the agent has tools as well as knowledge: <https:
 
 ### Claude Code: the plugin
 
-The plugin installs the skills and connects the MCP server.
+The plugin installs the skills and connects the MCP server. If you already have it, update it from `/plugin` and skip these commands.
 
 ```bash
-claude plugin marketplace add Blitframe/blitframe-skills
-claude plugin install blitframe@codeartworks
+claude plugin marketplace add https://blitframe.com/marketplace.json
+claude plugin install blitframe@blitframe
 ```
 
 Start Claude Code, run `/mcp`, choose `blitframe` and sign in with your Blitframe account. No API key is needed.
@@ -78,7 +78,7 @@ The skills are Markdown only. They contain no scripts and run no code on your ma
 |---|---|
 | `skills/` | The skills, in the [Agent Skills](https://agentskills.io) format |
 | `plugin.json`, `mcp.json` | Agent Plugins 1.0: the plugin and its MCP server |
-| `.claude-plugin/`, `.mcp.json` | Claude Code: the plugin, its marketplace (`codeartworks`) and its MCP server |
+| `.claude-plugin/`, `.mcp.json` | Claude Code plugin, marketplace for existing installations and MCP server |
 | `.codex-plugin/`, `.cursor-plugin/` | Codex and Cursor manifests |
 
 ## Support
