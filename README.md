@@ -15,7 +15,7 @@ With these installed, a coding agent such as Claude Code, Codex or Cursor knows 
 In your project folder:
 
 ```bash
-npx skills add CodeArtworks/blitframe-skills
+npx skills add Blitframe/blitframe-skills
 ```
 
 The installer asks which skills to add and for which agents. Add `--skill blitframe-render` for one skill, `-g` for every project on your machine. The same skills are published at `https://blitframe.com`:
@@ -31,7 +31,7 @@ Then connect the MCP server so the agent has tools as well as knowledge: <https:
 The plugin installs the skills and connects the MCP server.
 
 ```bash
-claude plugin marketplace add CodeArtworks/blitframe-skills
+claude plugin marketplace add Blitframe/blitframe-skills
 claude plugin install blitframe@codeartworks
 ```
 
@@ -46,7 +46,7 @@ claude mcp add --transport http blitframe https://blitframe.codeartworks.com/mcp
 
 ### Codex, Cursor and GitHub Copilot
 
-This repository carries the manifests these agents read: the portable [Agent Plugins](https://agent-plugins.org) files (`plugin.json` and `mcp.json`), `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`. Until the plugin is listed in their directories, install the skills with `npx skills add CodeArtworks/blitframe-skills` and connect the MCP server as <https://blitframe.com/docs/mcp> describes.
+This repository carries the manifests these agents read: the portable [Agent Plugins](https://agent-plugins.org) files (`plugin.json` and `mcp.json`), `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`. Until the plugin is listed in their directories, install the skills with `npx skills add Blitframe/blitframe-skills` and connect the MCP server as <https://blitframe.com/docs/mcp> describes.
 
 ## First prompt
 

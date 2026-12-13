@@ -2,7 +2,7 @@ name: Release
 
 # A version tag (v1.2.3, matching plugin.json, on a commit in main) becomes a release once every check passes. Its files keep the same
 # names in every release, so a link such as
-#   https://github.com/CodeArtworks/blitframe-skills/releases/latest/download/blitframe-skills.zip
+#   https://github.com/Blitframe/blitframe-skills/releases/latest/download/blitframe-skills.zip
 # always hands out the newest one.
 on:
   push:
