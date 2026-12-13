@@ -80,7 +80,7 @@ Sections that are asked for often:
 
 ## Accounts and workspaces
 
-Learn about workspaces, roles and signing in to Blitframe: `https://blitframe.com/docs/workspaces.md` and `https://blitframe.com/docs/account.md`; connecting agents is `https://blitframe.com/docs/mcp.md`. Plans and prices are at `https://blitframe.com/pricing`; billing, the team and API keys are managed in the console at `https://app.blitframe.com/blitframe/`.
+Learn about workspaces, roles and signing in to Blitframe: `https://blitframe.com/docs/workspaces.md` and `https://blitframe.com/docs/account.md`; connecting agents is `https://blitframe.com/docs/mcp.md`. Plans and prices are at `https://blitframe.com/pricing`; billing, the team and API keys are managed in the console at `https://app.blitframe.com/`.
 
 ## If the docs do not answer it
 
