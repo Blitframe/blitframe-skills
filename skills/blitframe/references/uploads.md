@@ -4,7 +4,7 @@ For a picture, video, sound, font or model, a new file for a render's replacemen
 
 ## Upload, then use
 
-1. **Create the upload** with the file's real name and exact size: `blitframe:create_upload` (`POST /uploads` with `fileName` and `sizeBytes`). The extension must be a supported file type, or `.zip`. With an idempotency key, a retry after a lost answer gets the same upload with fresh URLs, not a second one.
+1. **Create the upload** using `blitframe:create_upload` (`POST /uploads` with the file's real `fileName` and exact `sizeBytes`). The extension must be a supported file type or `.zip`. You can include `sha256` (lowercase hex) to reuse a file the workspace already stores. Reuse requires both the hash and file type to match. ZIPs always require an upload. **Skip steps 2 and 3 only if the response has `status` set to `ready`.** If you lose the response, retry with the same idempotency key to get the same upload with fresh URLs.
 2. **`PUT` the raw bytes** to the returned `url`, without an `Authorization` header: `curl -X PUT --upload-file background.mp4 "$UPLOAD_URL"`. The URL accepts exactly `sizeBytes` bytes; any other size gets `SignatureDoesNotMatch`. Lost the URL? `blitframe:get_upload` (`GET /uploads/{uploadId}`) answers a fresh one while the upload is `open`.
 3. **Complete it:** `blitframe:complete_upload` (`POST /uploads/{uploadId}/complete`); before the bytes are in place it answers `upload_incomplete`. Blitframe then checks the file. While `status` is `processing`, wait with `blitframe:get_upload` (`GET /uploads/{uploadId}` with `Prefer: wait=50`) until it is `ready` or `failed`.
 4. **Use the `ready` upload once:**
