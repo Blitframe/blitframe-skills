@@ -27,7 +27,7 @@ Do not write `data.json` from memory of other animation formats. Read the rules 
 | [`transforms-and-coordinates`](https://blitframe.com/docs/data-json-format/transforms-and-coordinates.md) | `ks`: anchor, position, scale, rotation, opacity, 3D |
 | [`static-values-and-keyframes`](https://blitframe.com/docs/data-json-format/static-values-and-keyframes.md) | Property envelopes, keyframes, easing |
 | [`shapes-and-paints`](https://blitframe.com/docs/data-json-format/shapes-and-paints.md) | Paths, rectangles, fills, strokes, gradients, trims |
-| [`text-and-fonts`](https://blitframe.com/docs/data-json-format/text-and-fonts.md) | Text documents, fonts, animators, text on a path |
+| [`text-and-fonts`](https://blitframe.com/docs/data-json-format/text-and-fonts.md) | Source Text keyframes, fonts, animators, text on a path |
 | [`media-and-precompositions`](https://blitframe.com/docs/data-json-format/media-and-precompositions.md) | Image and video assets, precompositions, time remap |
 | [`native-models`](https://blitframe.com/docs/data-json-format/native-models.md) | GLB 3D models |
 | [`masks-and-track-mattes`](https://blitframe.com/docs/data-json-format/masks-and-track-mattes.md) | Masks, alpha and luma mattes |
@@ -54,7 +54,7 @@ Do not write `data.json` from memory of other animation formats. Read the rules 
 
 **Properties and keyframes**
 
-- Properties keep their envelope: static `{"a":0,"k":value}`, animated `{"a":1,"k":[keyframes]}`. A bare number or array cannot replace it.
+- Keep property envelopes such as `{"a":0,"k":value}` or `{"a":1,"k":[keyframes]}`. Source Text uses its own format below.
 - A layer's `ks.a` is its anchor; a property's `a` is its animation flag. A text document's `s` is the font size; a keyframe's `s` is its start value.
 - A keyframe is `{"t":frame,"s":value,"i":{"x":0.67,"y":1},"o":{"x":0.33,"y":0}}`, ordered by `t`. The next keyframe's `s` ends the segment and the last keyframe holds; a keyframe's `e` is ignored. A one-number value is written `"s":[100]` in a keyframe.
 - The easing handles `i` and `o` hold `x` and `y` as plain numbers, on a vector such as position too; lists with one number per component read the same. `"h":1` holds instead of easing.
@@ -71,13 +71,15 @@ Do not write `data.json` from memory of other animation formats. Read the rules 
 **Text**
 
 - Text stays text: a `ty: 5` layer in an available font. Never turn copy into shapes or bake it into an image.
-- Text document fields are plain values at `t.d.k[0].s`. `t` (the copy) and `f` (the font's `fName`) are required. Write `s` (size), `lh` (line height), `tr` (tracking) and `j` (`0` left, `1` right, `2` center) too: a missing one reads as 0 and is listed in `warnings`. `ls` (baseline shift in pixels) is optional. `fc` and `sc` are `[r, g, b]` lists from 0 to 1, and `sz` (a paragraph box) needs `ps` as `[x, y]`.
-- Only the first text document renders, so copy that changes over time needs separate text layers.
+- For [Source Text](https://blitframe.com/docs/data-json-format/text-and-fonts.md), write one `{t, s}` entry in `t.d.k` for fixed text or several on the same layer for successive captions. Order them by frame `t`. Each `s` is a complete text document that holds until the next key. Omit the animation flag and easing. Source Text expressions do not run.
+- Each `t.d.k[].s` has plain values. Write `t` (copy), `f` (the font's `fName`), `s` (size), `lh` (line height), `tr` (tracking) and `j` (`0` left, `1` right, `2` center) on every key. `ls` (baseline shift in pixels) is optional. `fc` and `sc` are `[r, g, b]` lists from 0 to 1, and `sz` (a paragraph box) needs `ps` as `[x, y]`.
+- Fitting measures the first document. Preview each caption at its keyframe.
+- If the user needs to [reopen a version in After Effects](https://blitframe.com/docs/after-effects#opening-a-version-in-after-effects), use a separate layer per caption. The extension imports only the first Source Text keyframe on each layer.
 - `t.a` is the animator list: `[]` without animators. `t.m` is optional; when you write it with animators, `t.m.a` must be `{"a":0,"k":[x,y]}`.
 
 **Fonts**
 
-- Each `fonts.list` entry has `fName`, `fFamily` and `fStyle`; text documents reference `fName` in `f`. Only fonts a text layer uses must resolve.
+- Each `fonts.list` entry has `fName`, `fFamily` and `fStyle`. Text documents reference `fName` in `f`. Use fonts that appear on the first keyframe of a text layer. A font used only on later keys can be missing at render time.
 - Copy the `declaration` that `blitframe:list_fonts` or `blitframe:get_font` returns (`GET /fonts?q=...`, `GET /fonts/{slug}`), or add your own font file named `Family-Style.ttf` (spaces removed, any folder) and declare that family and style.
 - An edit that adds a font file needs the user's confirmation and `fontLicenseAccepted: true` (the `blitframe` skill's safety rules).
 
@@ -110,11 +112,11 @@ Do not write `data.json` from memory of other animation formats. Read the rules 
 6. Read the new version's `renderable`, `problems` and `warnings`.
 7. Render a short frame range at the moments that matter and look at it before you report success. A valid file is not proof that it looks right.
 
-To change only text, fonts, images or video in a template, do not rewrite `data.json`: use `replacements`, in an edit or in a render (the `blitframe-variations` skill).
+Use `replacements` for a change to a whole layer in a template (the `blitframe-variations` skill). A replacement applies each field to every Source Text keyframe.
 
 Common edits:
 
-- **Copy:** replace the first text document's `t`. Keep the font, transform, timing and animators, and check that the new text fits.
+- **Copy.** To change one caption, edit `s.t` only on its key in `t.d.k`. Keep the style, transform, timing and animators, and check the fit.
 - **Color:** a solid's `sc`, a text document's `fc`, a paint's `c`, or a gradient's color stops, each in its own representation.
 - **Move something that animates:** add the same offset to every position keyframe's `s`. Do not edit only the last keyframe.
 - **Restack:** change `ind` values, then update `parent` and `tp` in that composition.

@@ -101,7 +101,8 @@ Every project has the variation `main`. Edits, history, ZIP imports, renders, ba
 | Image or video | Exactly one of `path` (a file already in the version) or `file` (a new file, with `uploadId`, or in an edit over REST `contentBase64` up to 1 MB; renders take only `uploadId`). Images also take `fit` |
 
 - Each layer can be replaced once per render or edit, up to 200 layers.
-- Text keeps its style: size, color, tracking, alignment and animation. Only the copy and, if sent, the font and `justify` change.
+- With [Source Text keyframes](https://blitframe.com/docs/data-json-format/text-and-fonts.md), the layer list shows the first key. A replacement applies each supplied field to **every key**. Sending `text` makes all captions identical. To edit one caption, change its `s.t` in `data.json` (the `blitframe-data-json` skill).
+- Text keeps its size, color, tracking, keyframe times and animators. Omitted fields stay as they were.
 - An image or video layer's asset must declare `w` and `h` (1 to 4096), or the replacement is refused with `invalid_request`.
 - `fit: "contain"` (the default) fits the new image inside the space the original artwork took; `"cover"` fills it and crops, for backgrounds. Video is stretched to the declared size, so use a clip with the same aspect ratio. `fit` is refused for video.
 - A new file goes at a path that is not in the version yet (`images/new-photo.png`, not the old image's path). In a render it comes from an upload (the `blitframe` skill's `references/uploads.md`), and each upload is used once.
@@ -211,7 +212,7 @@ Replaced copy can overflow the design. Fitting rules live in `text_fitting.json`
 - Fitting measures TTF and OTF fonts only. Text in a WOFF or WOFF2 font renders but is not fitted.
 - Text that slides in or out from off-screen stays hidden there when its copy grows, unless the layer has a parent, 3D, animated rotation or a Corner Pin, CC Power Pin, Mirror, CC Cylinder or Transform effect.
 - Read the rules back with `blitframe:read_file` and `path: "text_fitting.json"` (`GET /versions/{versionId}/files/text_fitting.json`, following the redirect); remove them with an edit's `"delete": ["text_fitting.json"]`.
-- Render a frame of the longest copy to check the fit, especially for a `layer` region, text with animators or joining scripts such as Arabic.
+- Fitting measures the first Source Text keyframe. Preview later captions too, especially for a `layer` region, text with animators or joining scripts such as Arabic.
 
 Every field and edge case: `https://blitframe.com/docs/text-fitting.md`.
 

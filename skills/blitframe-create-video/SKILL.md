@@ -75,7 +75,8 @@ Five seconds at 1280×720 and 30 frames a second: a dark background, a headline 
 How to change it:
 
 - **Font.** Replace the `fonts.list` entry with the `declaration` of the font you picked, and the text's `f` with its `fName`.
-- **Copy.** The text is `t.d.k[0].s.t`. `s` is the font size, `lh` the line height, `j` the alignment (`0` left, `1` right, `2` center) and `fc` the fill color as RGB from 0 to 1.
+- **Copy.** The starter's text is `t.d.k[0].s.t`. `s` is the font size, `lh` the line height, `j` the alignment (`0` left, `1` right, `2` center) and `fc` the fill color as RGB from 0 to 1.
+- **Successive captions.** Add [Source Text keyframes](https://blitframe.com/docs/data-json-format/text-and-fonts.md) to the same layer. Append a copy of the entire entry in `t.d.k`, set its `t` to the frame where the words should change and edit `s.t`. Each caption holds until the next key.
 - **Where text sits.** A text layer's position is its baseline, not the middle of the letters: the letters stand on `y` and rise above it. `j: 2` centers each line on `x`.
 - **Where a shape sits.** A rectangle whose own `p` is `[0, 0]` is centered on its layer's position. A shape group lists its paths first, then the fill or stroke, then its `tr` transform.
 - **Motion.** A keyframe is `{ "t": frame, "s": value }` with its easing in `i` and `o`; the next keyframe's `s` is where the move ends, and the last keyframe holds. Write the easing's `x` and `y` as plain numbers, on a position as on an opacity (lists with one number per component read the same). A one-number value is written `[0]` in a keyframe.
