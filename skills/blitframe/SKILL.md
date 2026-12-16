@@ -44,11 +44,12 @@ REST bodies are JSON with camelCase fields. Lists are `{ "items": [...], "next":
 | Blitframe | What it is |
 |---|---|
 | Project | One piece of motion graphics and its history. It points at its current version, the head (`headVersionId`, `main`'s head) |
+| Folder | A named group of projects in the workspace. A project is in one at most (`folderId`): `blitframe:move_project` (`PATCH /projects/{projectId}` with `folderId`) moves it, and `null` takes it out. `blitframe:list_folders`, `blitframe:create_folder`, `blitframe:rename_folder` and `blitframe:delete_folder` (`/folders`, `/folders/{folderId}`) manage folders |
 | Variation | A named head inside a project, with its own history. Every project has `main`, which every call uses unless it names another in `variation`; `headVersionId` is `main`'s |
 | Version | An unchangeable snapshot of every file: `data.json` at the root, plus its assets. Each edit adds one and makes it the head of the variation it edits |
 | Render | The output of one version: a head of the project, or a version you name. Its `versionId` is the exact version rendered |
 
-A new project starts empty. Versions never change: to undo, edit again with `restoreFromVersionId` (`blitframe:list_versions` shows the history). A lasting alternative of a template, such as its Spanish edition, is a variation: `blitframe:create_variation` (`POST /projects/{projectId}/variations`), then `variation` on edits and renders (the `blitframe-variations` skill). To duplicate a project into a separate one, create one with `fromVersionId`: the copy's `copiedFromVersionId` names that version, and `blitframe:list_projects` with `copiedFromVersionId` or `copiedFromProjectId` (`GET /projects?copiedFromProjectId={projectId}`) finds the copies. A render can carry its own `replacements` (new text, fonts, images or video by layer): Blitframe makes a version for that render alone and the head stays where it is (the `blitframe-variations` skill).
+A new project starts empty. Versions never change: to undo, edit again with `restoreFromVersionId` (`blitframe:list_versions` shows the history). A lasting alternative of a template, such as its Spanish edition, is a variation: `blitframe:create_variation` (`POST /projects/{projectId}/variations`), then `variation` on edits and renders (the `blitframe-variations` skill). To duplicate a project into a separate one, create one with `fromVersionId`: the copy goes in the source's folder unless `folderId` names another, its `copiedFromVersionId` names that version, and `blitframe:list_projects` with `copiedFromVersionId` or `copiedFromProjectId` (`GET /projects?copiedFromProjectId={projectId}`) finds the copies. A render can carry its own `replacements` (new text, fonts, images or video by layer): Blitframe makes a version for that render alone and the head stays where it is (the `blitframe-variations` skill).
 
 ## Workflow
 
@@ -81,7 +82,7 @@ A new project starts empty. Versions never change: to undo, edit again with `res
 - **Read the answer.** An edit always answers with a version. It renders only when `renderable` is `true`. Otherwise fix every item in `problems` and edit again. `warnings` do not block: each says what will render differently from what is written.
 - **A request is at most 64 MB** of UTF-8 JSON (another charset is refused with `415`). For any binary file or a project ZIP, read [references/uploads.md](references/uploads.md).
 - The MCP server refuses an argument a tool does not take (`invalid_request`): check the tool's input schema instead of guessing a name.
-- **Make retries safe.** Send an idempotency key with every edit and render: `idempotencyKey` over MCP, the `Idempotency-Key` header over REST, a new unique value (such as a UUID) per operation. When a call times out or its answer is lost, send it again with the same key and the same arguments: you get the first call's version or render, and nothing is made or charged twice. `blitframe:create_project`, `blitframe:import_zip` and `blitframe:create_variation` take one too.
+- **Make retries safe.** Send an idempotency key with every edit and render: `idempotencyKey` over MCP, the `Idempotency-Key` header over REST, a new unique value (such as a UUID) per operation. When a call times out or its answer is lost, send it again with the same key and the same arguments: you get the first call's version or render, and nothing is made or charged twice. `blitframe:create_project`, `blitframe:create_folder`, `blitframe:import_zip` and `blitframe:create_variation` take one too.
 
 | Retry answer | Meaning |
 |---|---|
@@ -101,7 +102,7 @@ Keys are 1 to 200 characters and last 24 hours; render keys have no `/` and do n
 
 | What | MCP | REST |
 |---|---|---|
-| Delete data | `blitframe:delete_project`, `blitframe:delete_variation` (render links that follow it go too), `blitframe:delete_render`, `blitframe:delete_upload` | `DELETE /projects/{projectId}`, `/projects/{projectId}/variations/{name}`, `/renders/{renderId}`, `/uploads/{uploadId}` |
+| Delete data | `blitframe:delete_project`, `blitframe:delete_variation` (render links that follow it go too), `blitframe:delete_folder` (its projects stay), `blitframe:delete_render`, `blitframe:delete_upload` | `DELETE /projects/{projectId}`, `/projects/{projectId}/variations/{name}`, `/folders/{folderId}`, `/renders/{renderId}`, `/uploads/{uploadId}` |
 | Stop work | `blitframe:cancel_render`, `blitframe:cancel_renders` | `POST /renders/{renderId}/cancel`, `POST /renders/cancel` |
 | Make a video public | `blitframe:create_render_link` | `POST /projects/{projectId}/render-links` |
 | Take a link or key away | `blitframe:delete_render_link`, `blitframe:revoke_api_key` | `DELETE /render-links/{linkId}`, `DELETE /api-keys/{apiKeyId}` |
